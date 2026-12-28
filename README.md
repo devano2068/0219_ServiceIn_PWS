@@ -23,3 +23,11 @@ git clone [https://github.com/devano2068/0219_ServiceIn_PWS.git](https://github.
 cd 0219_ServiceIn_PWS
 npm install
 cp .env.example .env     # atau Copy-Item .env.example .env di PowerShell, lalu isi DB_* dan JWT_SECRET
+
+---
+
+## Deployment (Vercel)
+
+1. Import repository ini ke Vercel.
+2. Isi Environment Variables sesuai `.env.example` (database harus bisa diakses dari internet).
+3. Deploy, lalu cek `/api/health` dan `/api-docs`.
