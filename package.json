@@ -1,7 +1,7 @@
 {
   "name": "servisin-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "REST API aplikasi servis panggilan ServisIn",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
