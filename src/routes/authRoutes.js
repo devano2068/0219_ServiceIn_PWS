@@ -12,6 +12,9 @@ router.post("/register", async (req, res) => {
     if (!nama_lengkap || !email || !password) {
       return res.status(400).json({ message: "Nama, email, dan password wajib diisi" });
     }
+    if (password.length < 6) {
+      return res.status(400).json({ message: "Password minimal 6 karakter" });
+    }
     const exists = await User.findOne({ where: { email } });
     if (exists) return res.status(409).json({ message: "Email sudah terdaftar" });
 
