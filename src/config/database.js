@@ -1,6 +1,4 @@
-﻿const { Sequelize } = require('sequelize');
-
-let sequelize = null;
+﻿let sequelize = null;
 
 if (process.env.DB_HOST) {
   sequelize = new Sequelize(
