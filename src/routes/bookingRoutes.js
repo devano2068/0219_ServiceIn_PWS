@@ -97,6 +97,7 @@ router.post("/:id/payment", authenticate, authorize("PELANGGAN"), upload.single(
   try {
     const booking = await Booking.findByPk(req.params.id);
     if (!booking) return res.status(404).json({ message: "Pesanan tidak ditemukan" });
+    if (booking.id_user !== req.user.id_user) return res.status(403).json({ message: "Akses ditolak" });
     const trx = await Transaction.create({
       id_booking: booking.id_booking,
       kode_transaksi: `TRX-${Date.now()}`,
