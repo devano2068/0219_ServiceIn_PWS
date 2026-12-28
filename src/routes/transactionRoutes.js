@@ -5,7 +5,8 @@ const { authenticate, authorize } = require("../middleware/auth");
 const router = express.Router();
 
 router.get("/", authenticate, async (req, res) => {
-  const data = await Transaction.findAll({ include: [{ model: Booking, as: "booking" }] });
+  const where = req.user.role === "PELANGGAN" ? { id_user: req.user.id_user } : undefined;
+  const data = await Transaction.findAll({ include: [{ model: Booking, as: "booking", where }] });
   res.json({ data });
 });
 
