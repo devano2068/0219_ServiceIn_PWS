@@ -54,7 +54,8 @@ router.put("/:id", authenticate, authorize("PELANGGAN"), async (req, res) => {
   if (booking.status_booking !== "PENDING") {
     return res.status(400).json({ message: "Pesanan tidak dapat diubah" });
   }
-  await booking.update(req.body);
+  const { tanggal_servis, jam_servis, alamat_servis, catatan } = req.body;
+  await booking.update({ tanggal_servis, jam_servis, alamat_servis, catatan });
   res.json({ message: "Jadwal pesanan berhasil diubah", data: booking });
 });
 
