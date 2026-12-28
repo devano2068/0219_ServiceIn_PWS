@@ -237,6 +237,8 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
   ],
 }));
 
+app.use((req, res) => res.status(404).json({ message: "Endpoint tidak ditemukan" }));
+
 // Lokal (npm start / npm run dev): sync tabel lalu listen.
 // Vercel: file ini di-require, jadi cukup export app.
 if (require.main === module) {
