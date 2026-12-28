@@ -29,6 +29,9 @@ const swaggerSpec = {
     },
   },
   paths: {
+    "/api/health": {
+      get: { tags: ["Health"], responses: { 200: { description: "OK" } } },
+    },
     "/api/auth/register": {
       post: {
         tags: ["Auth"],
