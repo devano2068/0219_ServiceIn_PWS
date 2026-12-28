@@ -21,7 +21,7 @@ const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = {
   openapi: "3.0.0",
   info: { title: "ServisIn API", version: "1.0.0" },
-  servers: [{ url: "http://localhost:3000" }],
+  servers: [{ url: "/" }],
   components: {
     securitySchemes: {
       bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
@@ -225,9 +225,20 @@ const swaggerSpec = {
   },
 };
 
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+  customCssUrl: "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui.min.css",
+  customJs: [
+    "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-bundle.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-standalone-preset.min.js",
+  ],
+}));
 
-sequelize.sync().then(() => {
-  app.listen(PORT, () => console.log(`Server berjalan di http://localhost:${PORT}`));
-}).catch((err) => console.error("Gagal konek DB:", err.message));
+// Lokal (npm start / npm run dev): sync tabel lalu listen.
+// Vercel: file ini di-require, jadi cukup export app.
+if (require.main === module) {
+  sequelize.sync().then(() => {
+    app.listen(PORT, () => console.log(`Server berjalan di http://localhost:${PORT}`));
+  }).catch((err) => console.error("Gagal konek DB:", err.message));
+}
 
+module.exports = app;

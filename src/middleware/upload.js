@@ -2,7 +2,7 @@
 const path = require("path");
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, "uploads/"),
+  destination: (req, file, cb) => cb(null, process.env.VERCEL ? "/tmp" : "uploads/"),
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname);
     cb(null, `bukti-${Date.now()}${ext}`);
