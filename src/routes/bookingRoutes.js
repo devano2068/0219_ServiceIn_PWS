@@ -85,6 +85,10 @@ router.patch("/:id/technician", authenticate, authorize("ADMIN"), async (req, re
 router.patch("/:id/status", authenticate, authorize("ADMIN"), async (req, res) => {
   const booking = await Booking.findByPk(req.params.id);
   if (!booking) return res.status(404).json({ message: "Pesanan tidak ditemukan" });
+  const allowed = ["PENDING", "CONFIRMED", "IN_PROGRESS", "COMPLETED", "CANCELLED"];
+  if (!allowed.includes(req.body.status_booking)) {
+    return res.status(400).json({ message: "Status pesanan tidak valid" });
+  }
   await booking.update({ status_booking: req.body.status_booking });
   res.json({ message: "Status pesanan diperbarui", data: booking });
 });
