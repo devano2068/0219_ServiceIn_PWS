@@ -31,3 +31,6 @@ cp .env.example .env     # atau Copy-Item .env.example .env di PowerShell, lalu 
 1. Import repository ini ke Vercel.
 2. Isi Environment Variables sesuai `.env.example` (database harus bisa diakses dari internet).
 3. Deploy, lalu cek `/api/health` dan `/api-docs`.
+
+
+Swagger : https://0219-service-in-pws-5of2.vercel.app/api-docs/
